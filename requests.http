@@ -1,0 +1,165 @@
+### Product Knowledge Assistant - API Test Requests
+### Use with VS Code "REST Client" extension, or copy into Postman/curl.
+### Make sure the server is running first: npm run start
+
+@baseUrl = http://localhost:3000
+
+### ============================================
+### VALIDATION
+### ============================================
+
+### Empty question -> should return 400
+POST {{baseUrl}}/ask
+Content-Type: application/json
+
+{
+  "question": ""
+}
+
+### Non-string question -> should return 400
+POST {{baseUrl}}/ask
+Content-Type: application/json
+
+{
+  "question": 12345
+}
+
+### ============================================
+### EXPECTED TO BE FOUND
+### ============================================
+
+### Price question
+POST {{baseUrl}}/ask
+Content-Type: application/json
+
+{
+  "question": "How much is the Anker PowerCore 10000mAh?"
+}
+
+### Brand question
+POST {{baseUrl}}/ask
+Content-Type: application/json
+
+{
+  "question": "Do you have any Baseus products?"
+}
+
+### Budget / price range question
+POST {{baseUrl}}/ask
+Content-Type: application/json
+
+{
+  "question": "Show me power banks under 2000 taka."
+}
+
+### Warranty question
+POST {{baseUrl}}/ask
+Content-Type: application/json
+
+{
+  "question": "What is the warranty on the Amazfit Bip 5?"
+}
+
+### Stock question
+POST {{baseUrl}}/ask
+Content-Type: application/json
+
+{
+  "question": "Is the Soundcore Life P3 in stock?"
+}
+
+### Comparison question
+POST {{baseUrl}}/ask
+Content-Type: application/json
+
+{
+  "question": "Which is the cheapest smartwatch you have?"
+}
+
+### Link question
+POST {{baseUrl}}/ask
+Content-Type: application/json
+
+{
+  "question": "Give me the link for the JBL Go 4."
+}
+
+### ============================================
+### EXPECTED TO RETURN NOT AVAILABLE
+### ============================================
+
+### Unrelated product category
+POST {{baseUrl}}/ask
+Content-Type: application/json
+
+{
+  "question": "Do you sell washing machines?"
+}
+
+### Real-world product not in this catalogue
+POST {{baseUrl}}/ask
+Content-Type: application/json
+
+{
+  "question": "How much is the iPhone 17 Pro Max?"
+}
+
+### Category not stocked
+POST {{baseUrl}}/ask
+Content-Type: application/json
+
+{
+  "question": "I am looking for a gaming laptop."
+}
+
+### Completely unrelated
+POST {{baseUrl}}/ask
+Content-Type: application/json
+
+{
+  "question": "Do you have fresh milk?"
+}
+
+### Real brand, model not stocked
+POST {{baseUrl}}/ask
+Content-Type: application/json
+
+{
+  "question": "Do you stock the Samsung Galaxy Watch 7?"
+}
+
+### ============================================
+### TRICKY CASES
+### ============================================
+
+### Misspelled but real product
+POST {{baseUrl}}/ask
+Content-Type: application/json
+
+{
+  "question": "powerbnk anker 20000"
+}
+
+### Real brand paired with a model that doesn't exist (trap case)
+POST {{baseUrl}}/ask
+Content-Type: application/json
+
+{
+  "question": "Baseus Bowie D99"
+}
+
+### Real brand paired with a model that doesn't exist (trap case)
+POST {{baseUrl}}/ask
+Content-Type: application/json
+
+{
+  "question": "Xiaomi Watch S4"
+}
+
+### No product mentioned at all
+POST {{baseUrl}}/ask
+Content-Type: application/json
+
+{
+  "question": "what is your return policy?"
+}
